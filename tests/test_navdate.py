@@ -56,7 +56,8 @@ class NavDateTest(unittest.TestCase):
 
         m.navDate = datetime(1985, 3, 13, 0, 0, tzinfo=ZoneInfo("Europe/Paris"))
         data = json.loads(m.jsonld())
-        self.assertEqual(data["navDate"], "1985-03-13T00:00:00+01:00")    
+        self.assertEqual(data["navDate"], "1985-03-13T00:00:00+01:00")
+
 
 if __name__ == '__main__':
     unittest.main()
