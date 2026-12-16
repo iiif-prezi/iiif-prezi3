@@ -35,7 +35,7 @@ DEV_REQUIREMENTS = [
     "tox >=3.25.0, <5.0.0",
     "Pillow >=9.1.1, <14",
     "deepdiff >=6.2.2, <9.0.0",
-    "datamodel-code-generator >=0.17.1, <1.0.0"
+    "datamodel-code-generator >=0.97.0, <1.0.0"
 ]
 
 # Setting up
@@ -56,15 +56,16 @@ setup(
                  "Operating System :: OS Independent",  # is this true? know Linux & OS X ok
                  "Programming Language :: Python",
                  "Programming Language :: Python :: 3",
-                 "Programming Language :: Python :: 3.10",
                  "Programming Language :: Python :: 3.11",
                  "Programming Language :: Python :: 3.12",
                  "Programming Language :: Python :: 3.13",
+                 "Programming Language :: Python :: 3.14",
+                 "Programming Language :: Python :: 3.15",
                  "Topic :: Internet :: WWW/HTTP",
                  "Topic :: Multimedia :: Graphics :: Graphics Conversion",
                  "Topic :: Software Development :: Libraries :: Python Modules",
                  "Environment :: Web Environment"],
-    python_requires='>=3.10',
+    python_requires='>=3.11',
     url='https://github.com/iiif-prezi/iiif-prezi3',
     license='Apache License, Version 2.0',
     install_requires=REQUIREMENTS,

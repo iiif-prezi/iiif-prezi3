@@ -4,7 +4,7 @@ import unittest
 from pydantic import ValidationError
 
 from iiif_prezi3 import (Annotation, AnnotationBody, ImageAPISelector,
-                         Manifest, Range, ServiceV2, ServiceV3,
+                         Manifest, ManifestRef, Range, ServiceV2, ServiceV3,
                          SpecificResource)
 
 
@@ -148,3 +148,10 @@ class TestSchema(unittest.TestCase):
         self.assertIsNone(resource.id, "Expected ID to be none as it hasn't been set. ")
         self.assertTrue(hasattr(resource, "type"))
         self.assertTrue(hasattr(resource, "source"))
+
+    def test_manifest_ref_without_label(self):
+        with self.assertRaises(ValidationError, msg="ManifestRef requires label"):
+            ManifestRef()
+
+        m = ManifestRef(label={"en": ["test"]})
+        self.assertEqual(m.label['en'][0], "test")
