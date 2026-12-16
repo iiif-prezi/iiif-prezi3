@@ -2,10 +2,10 @@ import uuid
 
 from ..config.config import Config, register_config
 from ..skeleton import (AccompanyingCanvas, Annotation, AnnotationBody,
-                        AnnotationCollection, AnnotationPage, Canvas, Class,
-                        Collection, Homepage, KeyValueString, Manifest,
-                        ManifestRef, NavPlace, PlaceholderCanvas, Provider,
-                        Range, Reference, ServiceV2)
+                        AnnotationPage, Canvas, Class, Collection, Homepage,
+                        KeyValueString, Manifest, ManifestRef, NavPlace,
+                        PlaceholderCanvas, Provider, Range, Reference,
+                        ServiceV2)
 
 
 def _find_subclasses(cls):
@@ -209,6 +209,6 @@ allst = AutoList(allstcfg, name="Language")
 # Set up some obvious defaults
 ai.register_on_class(AnnotationPage, Class, ManifestRef, Annotation)
 al.register_on_class(KeyValueString, Class, Reference, AnnotationBody, ManifestRef, Annotation)
-ait.register_on_class(Canvas, PlaceholderCanvas, AccompanyingCanvas, Range, AnnotationCollection, AnnotationPage, Manifest, Collection)
+ait.register_on_class(Canvas, PlaceholderCanvas, AccompanyingCanvas, Range, AnnotationPage, Manifest, Collection)
 alst.register_on_class(Class, AnnotationPage, AnnotationBody, ServiceV2, NavPlace, Reference, Provider)
 allst.register_on_class(Homepage)

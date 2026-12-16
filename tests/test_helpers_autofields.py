@@ -1,9 +1,8 @@
 import unittest
 
 from iiif_prezi3 import (AccompanyingCanvas, Annotation, AnnotationBody,
-                         AnnotationCollection, AnnotationPage,
-                         AnnotationPageRefExtended, Canvas, Collection,
-                         Manifest, PlaceholderCanvas, config)
+                         AnnotationPage, AnnotationPageRefExtended, Canvas,
+                         Collection, Manifest, PlaceholderCanvas, config)
 
 
 class AutoFieldsHelpersTests(unittest.TestCase):
@@ -131,7 +130,6 @@ class AutoFieldsHelpersTests(unittest.TestCase):
 
         self.assertTrue(self._defaulter_in_object(AccompanyingCanvas, "AutoItems"), f"Expected AccompanyingCanvas to have AutoItems. It had: {AccompanyingCanvas._defaulters}")
         self.assertTrue(self._defaulter_in_object(PlaceholderCanvas, "AutoItems"), f"Expected PlaceholderCanvas to have AutoItems. It had: {PlaceholderCanvas._defaulters}")
-        self.assertTrue(self._defaulter_in_object(AnnotationCollection, "AutoItems"), f"Expected AnnotationCollection to have AutoItems. It had: {AnnotationCollection._defaulters}")
 
     def test_canvas_annotations_auto_list(self):
         canvas = Canvas(label="test")
