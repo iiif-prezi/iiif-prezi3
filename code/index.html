@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -6167,7 +6167,7 @@
                 <code>value</code>
             </td>
             <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="str">str</span>, <span title="list">list</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="str">str</span>, <span title="list">list</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6289,9 +6289,7 @@
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>iiif_prezi3/helpers/make_navplace_feature.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
@@ -6307,25 +6305,37 @@
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AddNavPlaceFeature</span><span class="p">:</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AddNavPlaceFeature</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                             <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+                             <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a NavPlace (if needed) and add a GeoJSON Feature to it.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            id (str, optional): The Feature id.</span>
 <span class="sd">            label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">            geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">            geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">            properties (dict, optional): Additional properties for the Feature.</span>
 <span class="sd">            feature_collection_id (str, optional): The id for the NavPlace FeatureCollection.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The newly-created Feature dict.</span>
+<span class="sd">            GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
-                                          <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+        <span class="n">nav_place</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span>
+        <span class="k">if</span> <span class="n">nav_place</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nav_place</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
+
+        <span class="n">feature</span> <span class="o">=</span> <span class="n">nav_place</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
+                                         <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+        <span class="c1"># Only set this once the Feature is known to be valid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">nav_place</span>
+        <span class="k">return</span> <span class="n">feature</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -6408,7 +6418,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A GeoJSON geometry dict.</p>
+                <p>A GeoJSON geometry dict. Required by the schema.</p>
               </div>
             </td>
             <td>
@@ -6461,12 +6471,12 @@
       </thead>
       <tbody>
           <tr class="doc-section-item">
-<td><code>dict</code></td>            <td>
-                  <code><span title="dict">dict</span></code>
+<td><code>GeoJSONFeature</code></td>            <td>
+                  <code><span title="iiif_prezi3.skeleton.GeoJSONFeature">GeoJSONFeature</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The newly-created Feature dict.</p>
+                <p>The newly-created Feature.</p>
               </div>
             </td>
           </tr>
@@ -6476,9 +6486,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>iiif_prezi3/helpers/make_navplace_feature.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
 <span class="normal">44</span>
@@ -6493,24 +6501,36 @@
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                         <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                         <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Create a NavPlace (if needed) and add a GeoJSON Feature to it.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        id (str, optional): The Feature id.</span>
 <span class="sd">        label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">        geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">        geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">        properties (dict, optional): Additional properties for the Feature.</span>
 <span class="sd">        feature_collection_id (str, optional): The id for the NavPlace FeatureCollection.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: The newly-created Feature dict.</span>
+<span class="sd">        GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
-                                      <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+    <span class="n">nav_place</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span>
+    <span class="k">if</span> <span class="n">nav_place</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">nav_place</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
+
+    <span class="n">feature</span> <span class="o">=</span> <span class="n">nav_place</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
+                                     <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+    <span class="c1"># Only set this once the Feature is known to be valid</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">nav_place</span>
+    <span class="k">return</span> <span class="n">feature</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -8903,31 +8923,35 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">32</span>
 <span class="normal">33</span>
 <span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MakeNavPlaceFeature</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a GeoJSON Feature dict and append it to this NavPlace's features.</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MakeNavPlaceFeature</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a GeoJSONFeature and append it to this NavPlace's features.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            id (str, optional): The Feature id.</span>
 <span class="sd">            label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">            geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">            geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">            properties (dict, optional): Additional properties for the Feature.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The newly-created Feature dict.</span>
+<span class="sd">            GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">        """</span>
-        <span class="n">feature</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
+        <span class="n">feature_args</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
         <span class="k">if</span> <span class="nb">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
 
         <span class="n">merged_properties</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span> <span class="k">if</span> <span class="n">properties</span> <span class="k">else</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">merged_properties</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
         <span class="k">if</span> <span class="n">merged_properties</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
 
         <span class="k">if</span> <span class="n">geometry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+
+        <span class="n">feature</span> <span class="o">=</span> <span class="n">GeoJSONFeature</span><span class="p">(</span><span class="o">**</span><span class="n">feature_args</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8960,7 +8984,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Build a GeoJSON Feature dict and append it to this NavPlace's features.</p>
+        <p>Build a GeoJSONFeature and append it to this NavPlace's features.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -9015,7 +9039,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A GeoJSON geometry dict.</p>
+                <p>A GeoJSON geometry dict. Required by the schema.</p>
               </div>
             </td>
             <td>
@@ -9052,12 +9076,12 @@ Accepts keyword arguments to customize the resulting instance.</p>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-<td><code>dict</code></td>            <td>
-                  <code><span title="dict">dict</span></code>
+<td><code>GeoJSONFeature</code></td>            <td>
+                  <code><span title="iiif_prezi3.skeleton.GeoJSONFeature">GeoJSONFeature</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The newly-created Feature dict.</p>
+                <p>The newly-created Feature.</p>
               </div>
             </td>
           </tr>
@@ -9095,30 +9119,34 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">32</span>
 <span class="normal">33</span>
 <span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Build a GeoJSON Feature dict and append it to this NavPlace's features.</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a GeoJSONFeature and append it to this NavPlace's features.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        id (str, optional): The Feature id.</span>
 <span class="sd">        label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">        geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">        geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">        properties (dict, optional): Additional properties for the Feature.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: The newly-created Feature dict.</span>
+<span class="sd">        GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">    """</span>
-    <span class="n">feature</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
+    <span class="n">feature_args</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
     <span class="k">if</span> <span class="nb">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
 
     <span class="n">merged_properties</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span> <span class="k">if</span> <span class="n">properties</span> <span class="k">else</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">merged_properties</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
     <span class="k">if</span> <span class="n">merged_properties</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
 
     <span class="k">if</span> <span class="n">geometry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="n">feature</span> <span class="o">=</span> <span class="n">GeoJSONFeature</span><span class="p">(</span><span class="o">**</span><span class="n">feature_args</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="p">[]</span>
@@ -9487,7 +9515,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>service</code></td>            <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="iiif_prezi3.skeleton.ServiceV3">ServiceV3</span>, <span title="iiif_prezi3.skeleton.ServiceV2">ServiceV2</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="iiif_prezi3.skeleton.ServiceV3">ServiceV3</span>, <span title="iiif_prezi3.skeleton.ServiceV2">ServiceV2</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -9663,7 +9691,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
                 <code>file_path_or_object</code>
             </td>
             <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="str">str</span>, <span title="fp">fp</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="str">str</span>, <span title="fp">fp</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -11710,7 +11738,7 @@ Otherwise, only attach to the classes passed in.</p>
                 <code>value</code>
             </td>
             <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="str">str</span>, <span title="list">list</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="str">str</span>, <span title="list">list</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -14557,9 +14585,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>iiif_prezi3/helpers/make_navplace_feature.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
@@ -14575,25 +14601,37 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AddNavPlaceFeature</span><span class="p">:</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AddNavPlaceFeature</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                             <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+                             <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Create a NavPlace (if needed) and add a GeoJSON Feature to it.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            id (str, optional): The Feature id.</span>
 <span class="sd">            label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">            geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">            geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">            properties (dict, optional): Additional properties for the Feature.</span>
 <span class="sd">            feature_collection_id (str, optional): The id for the NavPlace FeatureCollection.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The newly-created Feature dict.</span>
+<span class="sd">            GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
-                                          <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+        <span class="n">nav_place</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span>
+        <span class="k">if</span> <span class="n">nav_place</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nav_place</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
+
+        <span class="n">feature</span> <span class="o">=</span> <span class="n">nav_place</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
+                                         <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+        <span class="c1"># Only set this once the Feature is known to be valid</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">nav_place</span>
+        <span class="k">return</span> <span class="n">feature</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -14676,7 +14714,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A GeoJSON geometry dict.</p>
+                <p>A GeoJSON geometry dict. Required by the schema.</p>
               </div>
             </td>
             <td>
@@ -14729,12 +14767,12 @@ Accepts keyword arguments to customize the resulting instance.</p>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-<td><code>dict</code></td>            <td>
-                  <code><span title="dict">dict</span></code>
+<td><code>GeoJSONFeature</code></td>            <td>
+                  <code><span title="iiif_prezi3.skeleton.GeoJSONFeature">GeoJSONFeature</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The newly-created Feature dict.</p>
+                <p>The newly-created Feature.</p>
               </div>
             </td>
           </tr>
@@ -14744,9 +14782,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>iiif_prezi3/helpers/make_navplace_feature.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
 <span class="normal">44</span>
@@ -14761,24 +14797,36 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                         <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">add_navplace_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                         <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">feature_collection_id</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Create a NavPlace (if needed) and add a GeoJSON Feature to it.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        id (str, optional): The Feature id.</span>
 <span class="sd">        label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">        geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">        geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">        properties (dict, optional): Additional properties for the Feature.</span>
 <span class="sd">        feature_collection_id (str, optional): The id for the NavPlace FeatureCollection.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: The newly-created Feature dict.</span>
+<span class="sd">        GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
-    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
-                                      <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+    <span class="n">nav_place</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span>
+    <span class="k">if</span> <span class="n">nav_place</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">nav_place</span> <span class="o">=</span> <span class="n">NavPlace</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="n">feature_collection_id</span><span class="p">)</span>
+
+    <span class="n">feature</span> <span class="o">=</span> <span class="n">nav_place</span><span class="o">.</span><span class="n">make_feature</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="nb">id</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span>
+                                     <span class="n">properties</span><span class="o">=</span><span class="n">properties</span><span class="p">)</span>
+    <span class="c1"># Only set this once the Feature is known to be valid</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">navPlace</span> <span class="o">=</span> <span class="n">nav_place</span>
+    <span class="k">return</span> <span class="n">feature</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -14846,31 +14894,35 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">32</span>
 <span class="normal">33</span>
 <span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MakeNavPlaceFeature</span><span class="p">:</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Build a GeoJSON Feature dict and append it to this NavPlace's features.</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MakeNavPlaceFeature</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a GeoJSONFeature and append it to this NavPlace's features.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            id (str, optional): The Feature id.</span>
 <span class="sd">            label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">            geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">            geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">            properties (dict, optional): Additional properties for the Feature.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: The newly-created Feature dict.</span>
+<span class="sd">            GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">        """</span>
-        <span class="n">feature</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
+        <span class="n">feature_args</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
         <span class="k">if</span> <span class="nb">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
 
         <span class="n">merged_properties</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span> <span class="k">if</span> <span class="n">properties</span> <span class="k">else</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">merged_properties</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
         <span class="k">if</span> <span class="n">merged_properties</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
 
         <span class="k">if</span> <span class="n">geometry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">feature</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+            <span class="n">feature_args</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+
+        <span class="n">feature</span> <span class="o">=</span> <span class="n">GeoJSONFeature</span><span class="p">(</span><span class="o">**</span><span class="n">feature_args</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="p">[]</span>
@@ -14903,7 +14955,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Build a GeoJSON Feature dict and append it to this NavPlace's features.</p>
+        <p>Build a GeoJSONFeature and append it to this NavPlace's features.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -14958,7 +15010,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A GeoJSON geometry dict.</p>
+                <p>A GeoJSON geometry dict. Required by the schema.</p>
               </div>
             </td>
             <td>
@@ -14995,12 +15047,12 @@ Accepts keyword arguments to customize the resulting instance.</p>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-<td><code>dict</code></td>            <td>
-                  <code><span title="dict">dict</span></code>
+<td><code>GeoJSONFeature</code></td>            <td>
+                  <code><span title="iiif_prezi3.skeleton.GeoJSONFeature">GeoJSONFeature</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The newly-created Feature dict.</p>
+                <p>The newly-created Feature.</p>
               </div>
             </td>
           </tr>
@@ -15038,30 +15090,34 @@ Accepts keyword arguments to customize the resulting instance.</p>
 <span class="normal">32</span>
 <span class="normal">33</span>
 <span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Build a GeoJSON Feature dict and append it to this NavPlace's features.</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_feature</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoJSONFeature</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build a GeoJSONFeature and append it to this NavPlace's features.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        id (str, optional): The Feature id.</span>
 <span class="sd">        label (dict, optional): A label dict to merge into properties.</span>
-<span class="sd">        geometry (dict, optional): A GeoJSON geometry dict.</span>
+<span class="sd">        geometry (dict): A GeoJSON geometry dict. Required by the schema.</span>
 <span class="sd">        properties (dict, optional): Additional properties for the Feature.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: The newly-created Feature dict.</span>
+<span class="sd">        GeoJSONFeature: The newly-created Feature.</span>
 <span class="sd">    """</span>
-    <span class="n">feature</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
+    <span class="n">feature_args</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">}</span>
     <span class="k">if</span> <span class="nb">id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">id</span>
 
     <span class="n">merged_properties</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span> <span class="k">if</span> <span class="n">properties</span> <span class="k">else</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">merged_properties</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">label</span>
     <span class="k">if</span> <span class="n">merged_properties</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"properties"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged_properties</span>
 
     <span class="k">if</span> <span class="n">geometry</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">feature</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+        <span class="n">feature_args</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+
+    <span class="n">feature</span> <span class="o">=</span> <span class="n">GeoJSONFeature</span><span class="p">(</span><span class="o">**</span><span class="n">feature_args</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="p">[]</span>
@@ -15510,7 +15566,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
       <tbody>
           <tr class="doc-section-item">
 <td><code>service</code></td>            <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="iiif_prezi3.skeleton.ServiceV3">ServiceV3</span>, <span title="iiif_prezi3.skeleton.ServiceV2">ServiceV2</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="iiif_prezi3.skeleton.ServiceV3">ServiceV3</span>, <span title="iiif_prezi3.skeleton.ServiceV2">ServiceV2</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -15967,7 +16023,7 @@ Accepts keyword arguments to customize the resulting instance.</p>
                 <code>file_path_or_object</code>
             </td>
             <td>
-                  <code><span title="iiif_prezi3.skeleton.Union">Union</span>[<span title="str">str</span>, <span title="fp">fp</span>]</code>
+                  <code><span title="Union">Union</span>[<span title="str">str</span>, <span title="fp">fp</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">

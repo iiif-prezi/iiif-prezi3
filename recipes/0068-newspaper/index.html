@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1887,7 +1887,7 @@
 </table>
 <h3 id="method-1">Method 1</h3>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">iiif_prezi3</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">Collection</span><span class="p">,</span> <span class="n">ManifestRef</span><span class="p">,</span> <span class="n">Provider</span><span class="p">,</span> <span class="n">AnnotationBody</span><span class="p">,</span>
-                        <span class="n">LinkedResource</span><span class="p">,</span> <span class="n">KeyValueString</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+                         <span class="n">LinkedResource</span><span class="p">,</span> <span class="n">KeyValueString</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
 
 <span class="n">config</span><span class="o">.</span><span class="n">configs</span><span class="p">[</span><span class="s1">'helpers.auto_fields.AutoLang'</span><span class="p">]</span><span class="o">.</span><span class="n">auto_lang</span> <span class="o">=</span> <span class="s2">"none"</span>
 <span class="n">base_url</span> <span class="o">=</span> <span class="s2">"https://iiif.io/api/cookbook/recipe/0068-newspaper"</span>
@@ -1901,9 +1901,6 @@
 <span class="p">)</span>
 
 <span class="n">collection</span> <span class="o">=</span> <span class="n">Collection</span><span class="p">(</span>
-    <span class="o">**</span><span class="p">{</span><span class="s2">"@context"</span><span class="p">:</span> <span class="p">[</span>
-        <span class="s2">"http://iiif.io/api/presentation/3/context.json"</span><span class="p">,</span>
-    <span class="p">]},</span>
     <span class="nb">id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/newspaper_title-collection.json"</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="p">{</span><span class="s2">"de"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Berliner Tageblatt"</span><span class="p">]},</span>
     <span class="n">metadata</span><span class="o">=</span><span class="p">[</span>

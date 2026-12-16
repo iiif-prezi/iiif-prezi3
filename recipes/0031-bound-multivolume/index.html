@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1894,8 +1894,10 @@
 <span class="n">base_url</span> <span class="o">=</span> <span class="s2">"https://iiif.io/api/cookbook/recipe/0031-bound-multivolume"</span>
 <span class="n">image_base</span> <span class="o">=</span> <span class="s2">"https://iiif.io/api/image/3.0/example/reference/15f769d62ca9a3a2deca390efed75d73"</span>
 
+
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize_nfd_unicode</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">'NFD'</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+
 
 <span class="n">manifest</span> <span class="o">=</span> <span class="n">Manifest</span><span class="p">(</span>
     <span class="nb">id</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base_url</span><span class="si">}</span><span class="s2">/manifest.json"</span><span class="p">,</span>
@@ -1903,12 +1905,12 @@
 <span class="p">)</span>
 
 <span class="n">canvases</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">(</span><span class="s2">"p1"</span><span class="p">,</span> <span class="s2">"Front cover"</span><span class="p">,</span>               <span class="s2">"1_frontcover"</span><span class="p">,</span>          <span class="s2">"p0001"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p2"</span><span class="p">,</span> <span class="s2">"Inside front cover"</span><span class="p">,</span>        <span class="s2">"2_insidefrontcover"</span><span class="p">,</span>    <span class="s2">"p0002"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p3"</span><span class="p">,</span> <span class="s2">"Vol. 1 title page"</span><span class="p">,</span>         <span class="s2">"3_titlepage1"</span><span class="p">,</span>          <span class="s2">"p0003"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p4"</span><span class="p">,</span> <span class="s2">"Vol. 1 title page (verso)"</span><span class="p">,</span> <span class="s2">"4_titlepage1_verso"</span><span class="p">,</span>    <span class="s2">"p0004"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p5"</span><span class="p">,</span> <span class="s2">"Vol. 2 title page"</span><span class="p">,</span>         <span class="s2">"5_titlepage2"</span><span class="p">,</span>          <span class="s2">"p0005"</span><span class="p">),</span>
-    <span class="p">(</span><span class="s2">"p6"</span><span class="p">,</span> <span class="s2">"Vol. 2 title page (verso)"</span><span class="p">,</span> <span class="s2">"6_titlepage2_verso"</span><span class="p">,</span>    <span class="s2">"p0006"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p1"</span><span class="p">,</span> <span class="s2">"Front cover"</span><span class="p">,</span> <span class="s2">"1_frontcover"</span><span class="p">,</span> <span class="s2">"p0001"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p2"</span><span class="p">,</span> <span class="s2">"Inside front cover"</span><span class="p">,</span> <span class="s2">"2_insidefrontcover"</span><span class="p">,</span> <span class="s2">"p0002"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p3"</span><span class="p">,</span> <span class="s2">"Vol. 1 title page"</span><span class="p">,</span> <span class="s2">"3_titlepage1"</span><span class="p">,</span> <span class="s2">"p0003"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p4"</span><span class="p">,</span> <span class="s2">"Vol. 1 title page (verso)"</span><span class="p">,</span> <span class="s2">"4_titlepage1_verso"</span><span class="p">,</span> <span class="s2">"p0004"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p5"</span><span class="p">,</span> <span class="s2">"Vol. 2 title page"</span><span class="p">,</span> <span class="s2">"5_titlepage2"</span><span class="p">,</span> <span class="s2">"p0005"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"p6"</span><span class="p">,</span> <span class="s2">"Vol. 2 title page (verso)"</span><span class="p">,</span> <span class="s2">"6_titlepage2_verso"</span><span class="p">,</span> <span class="s2">"p0006"</span><span class="p">),</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">canvas_id</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">image_id</span><span class="p">,</span> <span class="n">anno_num</span> <span class="ow">in</span> <span class="n">canvases</span><span class="p">:</span>
