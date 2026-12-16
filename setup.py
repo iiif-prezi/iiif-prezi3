@@ -35,7 +35,7 @@ DEV_REQUIREMENTS = [
     "tox >=3.25.0, <5.0.0",
     "Pillow >=9.1.1, <14",
     "deepdiff >=6.2.2, <9.0.0",
-    "datamodel-code-generator >=0.17.1, <1.0.0"
+    "datamodel-code-generator >=0.97.0, <1.0.0"
 ]
 
 # Setting up
