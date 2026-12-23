@@ -9,6 +9,10 @@ from ..skeleton import (AccompanyingCanvas, Annotation, AnnotationBody,
 
 
 class AddThumbnail:
+    def __append_thumbnail(self, thumbnail):
+        # Assignment validates the Resource wrapper; appending to the getter may update only a list view.
+        self.thumbnail = [*(self.thumbnail or []), thumbnail]
+
     def add_thumbnail(self, image_url, **kwargs):
         """Adds a thumbnail to an existing canvas.
 
@@ -20,9 +24,7 @@ class AddThumbnail:
             new_thumbnail (AnnotationBody): the newly-created thumbnail.
         """
         new_thumbnail = AnnotationBody(id=image_url, type='Image', **kwargs)
-        if not self.thumbnail:
-            self.thumbnail = list()
-        self.thumbnail.append(new_thumbnail)
+        self.__append_thumbnail(new_thumbnail)
         return new_thumbnail
 
     @staticmethod
@@ -80,7 +82,7 @@ class AddThumbnail:
             **kwargs (): see AnnotationBody.
 
         Returns:
-            new_thumbnail (AnnotationBody): The updated list of thumbnails, including the newly-created one.
+            list: The thumbnail bodies, including the newly-created one.
         """
         iiif_session = iiif_session or DEFAULT_SESSION
 
@@ -100,9 +102,6 @@ class AddThumbnail:
             new_thumbnail.width = preferred_width
             new_thumbnail.height = int(preferred_width / aspect_ratio)
 
-        if not hasattr(self, 'thumbnail') or self.thumbnail is None:
-            self.thumbnail = []
-
         service = (
             ServiceV2(
                 id=image_info['@id'],
@@ -119,8 +118,8 @@ class AddThumbnail:
             )
         )
         new_thumbnail.add_service(service)
-        self.thumbnail.append(new_thumbnail)
-        return self.thumbnail
+        self.__append_thumbnail(new_thumbnail)
+        return [resource.root for resource in self.thumbnail]
 
 
 monkeypatch_schema(
