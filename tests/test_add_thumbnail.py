@@ -1,4 +1,6 @@
+import json
 import unittest
+import warnings
 from unittest.mock import Mock, patch
 
 from iiif_prezi3 import Manifest
@@ -8,6 +10,50 @@ class AddThumbnailTests(unittest.TestCase):
 
     def setUp(self):
         self.manifest = Manifest(label={'en': ['Manifest label']})
+
+    def test_add_thumbnail_round_trip(self):
+        first_id = 'https://example.org/thumb/small.jpg'
+        second_id = 'https://example.org/thumb/large.jpg'
+        first = self.manifest.add_thumbnail(first_id, width=80)
+        first.height = 40
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', UserWarning)
+            first_json = json.loads(self.manifest.json())
+        self.assertEqual(first_json['thumbnail'], [
+            {'id': first_id, 'type': 'Image', 'width': 80, 'height': 40}
+        ])
+
+        loaded = Manifest(**first_json)
+        second = loaded.add_thumbnail(second_id, format='image/jpeg')
+        self.assertIs(loaded.thumbnail[-1], second)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', UserWarning)
+            output = json.loads(loaded.json())
+        self.assertEqual(output['thumbnail'], [
+            first_json['thumbnail'][0], {'id': second_id, 'type': 'Image', 'format': 'image/jpeg'}
+        ])
+
+    def test_iiif_thumbnail_preserves_existing_thumbnail(self):
+        with open('tests/fixtures/mcinnis-39-v3.json') as fixture:
+            data = json.load(fixture)
+        manifest = Manifest(**data)
+        service_id = 'https://example.org/iiif/cover'
+        session = Mock()
+        session.get.return_value.json.return_value = {
+            '@context': 'http://iiif.io/api/image/3/context.json',
+            'id': service_id, 'type': 'ImageService3', 'profile': 'level2',
+            'width': 800, 'height': 400,
+        }
+        thumbnails = manifest.create_thumbnail_from_iiif(
+            f'{service_id}/info.json', preferred_width=200, iiif_session=session)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', UserWarning)
+            output = json.loads(manifest.json())['thumbnail']
+        self.assertEqual(output[:-1], data['thumbnail'])
+        self.assertEqual(output[-1]['id'], f'{service_id}/full/200,100/0/default.jpg')
+        self.assertEqual([t.id for t in thumbnails], [t['id'] for t in output])
+        self.assertEqual(thumbnails[-1].height, 100)
+        self.assertEqual(output[-1]['service'][0]['id'], service_id)
 
     @patch('iiif_prezi3.helpers.set_hwd_from_iiif.Session.get')
     def test_create_thumbnail_from_iiif_v3_sizes_not_level_0(self, mockrequest_get):
