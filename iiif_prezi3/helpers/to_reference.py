@@ -1,7 +1,7 @@
 from ..loader import monkeypatch_schema
-from ..skeleton import (Annotation, AnnotationCollection, AnnotationPage,
-                        Canvas, CanvasRef, Collection, CollectionRef, Manifest,
-                        ManifestRef, Range, RangeRef, Reference)
+from ..skeleton import (Annotation, AnnotationPage, Canvas, CanvasRef,
+                        Collection, CollectionRef, Manifest, ManifestRef,
+                        Range, RangeRef, Reference)
 
 
 class ToReference:
@@ -9,7 +9,7 @@ class ToReference:
     def to_reference(self):
         """Returns a Reference object that points to the calling object."""
         # Only try to set thumbnail if it's a Class that can have one
-        if isinstance(self, (Collection, Manifest, Canvas, AnnotationPage, Annotation, AnnotationCollection, Range)):
+        if isinstance(self, (Collection, Manifest, Canvas, AnnotationPage, Annotation, Range)):
             thumbnail = self.thumbnail
         else:
             thumbnail = None
@@ -34,4 +34,4 @@ class ToReference:
         return target_type(id=self.id, label=self.label, type=self.type, thumbnail=thumbnail)
 
 
-monkeypatch_schema([Manifest, AnnotationPage, Collection, AnnotationCollection, Canvas, Range], ToReference)
+monkeypatch_schema([Manifest, AnnotationPage, Collection, Canvas, Range], ToReference)

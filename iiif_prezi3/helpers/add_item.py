@@ -32,7 +32,7 @@ class AddItemByReference:
         """Add a IIIF Prezi3 object by reference to the items list, creating it if it doesn't exist.
 
         Args:
-            item (Union[Manifest, AnnotationPage, Collection, AnnotationCollection, Canvas])): The object to be added
+            item (Union[Manifest, AnnotationPage, Collection, Canvas])): The object to be added
         """
         if not self.items:
             self.items = []
