@@ -1,6 +1,6 @@
 from ..loader import monkeypatch_schema
-from ..skeleton import (Annotation, AnnotationPage, Canvas, Collection,
-                        Manifest, Range)
+from ..skeleton import (Annotation, AnnotationPage, AnnotationPageRef, Canvas,
+                        Collection, Id, Manifest, Range)
 
 
 class AnnotationHelpers:
@@ -8,7 +8,8 @@ class AnnotationHelpers:
     def add_annotation(self, annotation, anno_page_id=None):
         """Adds the annotation object to the (AnnotationPage object in the) annotations property.
 
-        Creates an AnnotationPage object if it doesn't exist.
+        Uses the first page when no ID is given, or creates a page if no match exists.
+        External page references cannot be edited in place.
 
         Args:
             annotation (Annotation): the Annotation to add
@@ -18,18 +19,18 @@ class AnnotationHelpers:
             annotation (Annotation): the Annotation attached to the AnnotationPage.
 
         """
-        if not self.annotations:
-            self.annotations = list()
+        pages = self.annotations or []
+        page_id = str(Id(anno_page_id).root) if anno_page_id is not None else None
+        for page in pages:
+            if isinstance(page, AnnotationPageRef):
+                ref = page.root
+                if page_id is None or getattr(ref, 'id', ref) == page_id:
+                    raise ValueError("Cannot add an annotation to an external annotation page reference.")
+            elif page_id is None or page.id == page_id:
+                page.items.append(annotation)
+                return annotation
 
-        if len(self.annotations) == 0:
-            # add empty AnnotationPage
-            anno_page = AnnotationPage(id=anno_page_id, items=[])
-            self.annotations.append(anno_page)
-        else:
-            anno_page = self.annotations[0]
-
-        anno_page.items.append(annotation)
-
+        self.annotations = [*pages, AnnotationPage(id=anno_page_id, items=[annotation])]
         return annotation
 
     def make_annotation(self, anno_page_id=None, **kwargs):
