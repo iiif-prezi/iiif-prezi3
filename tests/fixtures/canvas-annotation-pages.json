@@ -1,0 +1,9 @@
+{
+  "id": "https://example.org/canvas",
+  "type": "Canvas",
+  "annotations": [
+    {"id": "https://example.org/pages/transcript", "type": "AnnotationPage", "items": []},
+    "https://example.org/pages/external",
+    {"id": "https://example.org/pages/captions", "type": "AnnotationPage", "items": []}
+  ]
+}
