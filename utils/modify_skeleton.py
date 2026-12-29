@@ -69,11 +69,30 @@ def modify_skeleton(skeleton_file):
         out.write(skeleton)
 
 
+def _add_see_also_to_resources(schema):
+    # IIIF Presentation 3 permits seeAlso on these resources, but the upstream
+    # schema omits it. Keep the correction here so regeneration retains it.
+    # https://iiif.io/api/presentation/3.0/#seealso
+    resources = []
+    for name in ("range", "annotation", "annotationPage", "annotationCollection"):
+        definition = schema["classes"][name]
+        resources.extend(definition.get("allOf", [definition]))
+    resources.extend(
+        definition for definition in schema["classes"]["resource"]["oneOf"]
+        if definition.get("title") in ("AnnotationBody", "TextualBody")
+    )
+    for resource in resources:
+        if "properties" in resource:
+            resource["properties"].setdefault("seeAlso", {"$ref": "#/classes/seeAlso"})
+
+
 def modify_schema(schema_filename):
     with open(schema_filename, 'r') as file:
         schema = json.load(file)
 
-        # Remove width/height coupling constraints
+    _add_see_also_to_resources(schema)
+
+    # Remove width/height coupling constraints
     locations = ["canvas", "placeholderCanvas", "accompanyingCanvas"]
     for location in locations:
         container = schema["classes"][location]
