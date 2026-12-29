@@ -1,0 +1,40 @@
+{
+  "Range": {
+    "id": "https://example.org/range/1",
+    "type": "Range",
+    "label": {"en": ["Chapter one"]},
+    "items": [{"type": "SpecificResource", "source": "https://example.org/canvas/1"}],
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  },
+  "Annotation": {
+    "id": "https://example.org/annotation/1",
+    "type": "Annotation",
+    "motivation": "commenting",
+    "target": "https://example.org/canvas/1",
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  },
+  "AnnotationPage": {
+    "id": "https://example.org/page/1",
+    "type": "AnnotationPage",
+    "items": [],
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  },
+  "AnnotationCollection": {
+    "id": "https://example.org/collection/1",
+    "type": "AnnotationCollection",
+    "label": {"en": ["Transcriptions"]},
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  },
+  "AnnotationBody": {
+    "id": "https://example.org/image/1.jpg",
+    "type": "Image",
+    "format": "image/jpeg",
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  },
+  "TextualBody": {
+    "type": "TextualBody",
+    "value": "A transcription.",
+    "format": "text/plain",
+    "seeAlso": [{"id": "https://example.org/metadata/1", "type": "Dataset", "format": "application/json"}]
+  }
+}

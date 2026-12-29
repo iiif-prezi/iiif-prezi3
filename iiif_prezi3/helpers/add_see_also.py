@@ -1,6 +1,8 @@
 from ..loader import monkeypatch_schema
-from ..skeleton import (AccompanyingCanvas, Canvas, Collection, LinkedResource,
-                        Manifest, PlaceholderCanvas, Provider)
+from ..skeleton import (AccompanyingCanvas, Annotation, AnnotationBody,
+                        AnnotationCollection, AnnotationPage, Canvas,
+                        Collection, LinkedResource, Manifest,
+                        PlaceholderCanvas, Provider, Range, TextualBody)
 
 
 class AddSeeAlso:
@@ -19,6 +21,7 @@ class AddSeeAlso:
 
 
 monkeypatch_schema(
-    [Collection, Manifest, AccompanyingCanvas, Canvas, PlaceholderCanvas, Provider],
+    [Collection, Manifest, AccompanyingCanvas, Canvas, PlaceholderCanvas, Provider,
+     Range, Annotation, AnnotationPage, AnnotationCollection, AnnotationBody, TextualBody],
     AddSeeAlso
 )
